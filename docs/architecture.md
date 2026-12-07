@@ -10,7 +10,7 @@
 | Ansible CLI | Executes the selected playbook |
 | `ansible.cfg` | Sets Ansible defaults |
 | Inventory | Identifies the managed host |
-| YAML playbooks | Describe the inspection tasks |
+|YAML playbooks | Describe inspection, diagnosis, and Docker deployment tasks
 | Debian Linux | Target system where tasks are executed |
 
 ## Current lab topology

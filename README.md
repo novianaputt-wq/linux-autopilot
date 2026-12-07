@@ -1,9 +1,11 @@
 # LINUX AUTOPILOT
-### Ansible-Powered Linux Network Automation & Security Dashboard
+### DevOps Automation & Infrastructure Orchestration Platform
 
-LINUX AUTOPILOT is a web-based dashboard for running repeatable Linux network and security inspections through Ansible. Instead of typing every inspection command manually, a user selects a module from the dashboard. The application calls Ansible, Ansible runs the selected YAML playbook on Debian, and the result is returned to the dashboard terminal.
+LINUX AUTOPILOT is a web-based DevOps automation platform that integrates Flask, Ansible, Docker, and Debian Linux.
 
-> **Project scope:** the current modules perform inspection and diagnosis. They do not automatically change network, SSH, or firewall configuration.
+Users can execute infrastructure inspections, network diagnosis, SSH security audits, and container deployment through a single dashboard. Flask processes each request, Ansible executes the corresponding YAML playbook, and the actual execution result is displayed in the dashboard.
+
+> **Project scope:** the platform combines read-only inspection modules with an operational Docker deployment module. It is currently designed for a single Debian lab machine.
 
 ## 1. Project overview
 
@@ -23,14 +25,16 @@ The project demonstrates how a web interface can be connected to infrastructure 
 
 ## 3. What can it do?
 
-| Dashboard module | Linux task |
-|---|---|
-| Network Inspector | Inspect interfaces, IP addresses, routes, gateway, DNS configuration, and DNS resolution |
-| Connection Diagnoser | Check gateway reachability, DNS resolution, and HTTPS connectivity |
-| SSH Security Checker | Inspect SSH service state, validate SSH configuration, inspect effective SSH settings and listening ports |
-| Firewall Controller | Inspect UFW status, firewall rules, and listening sockets |
+| Dashboard module | Ansible playbook | Function |
+|---|---|---|
+| Network Inspector | `01-network-inspector.yml` | Inspects interfaces, IP addresses, routes, gateway, and DNS |
+| Connection Diagnoser | `02-connection-diagnoser.yml` | Checks gateway, DNS resolution, and HTTPS connectivity |
+| SSH Security Checker | `03-ssh-security-checker.yml` | Audits SSH service, configuration syntax, effective settings, and listening ports |
+| Firewall Controller | `04-firewall-controller.yml` | Inspects UFW status, firewall rules, and listening sockets |
+| Container Automation | `05-container-deployment.yml` | Builds and deploys an application using Docker Compose and verifies HTTP availability |
+| Container Inspector | `06-container-inspector.yml` | Inspects containers, resource usage, and recent application logs |
 
-**Important:** despite the display name “Firewall Controller”, the current playbook is read-only. It inspects firewall state; it does not add, remove, or modify rules.
+**Important:** The first four modules perform inspection and diagnosis. Firewall Controller does not modify firewall rules. Container Automation performs an actual Docker deployment, while Container Inspector is read-only.
 
 ## 4. How the system works
 
@@ -63,35 +67,33 @@ Example: when the user selects **Network Inspector**:
 
 | Path | Responsibility |
 |---|---|
-| `playbooks/` | Actual automation instructions written in Ansible YAML |
-| `inventory/hosts.ini` | Defines which Linux host Ansible targets |
-| `ansible.cfg` | Defines Ansible defaults, including inventory and Python interpreter |
-| `web/app.py` | Flask backend; validates requests and invokes `ansible-playbook` |
-| `web/static/js/app.js` | Sends dashboard actions to Flask and displays returned output |
-| `web/templates/index.html` | Dashboard page structure |
-| `web/static/css/style.css` | Dashboard appearance |
+| `playbooks/01-network-inspector.yml` | Network interface, IP, route, gateway, and DNS inspection |
+| `playbooks/02-connection-diagnoser.yml` | Gateway, DNS, and HTTPS connectivity tests |
+| `playbooks/03-ssh-security-checker.yml` | SSH service and security configuration inspection |
+| `playbooks/04-firewall-controller.yml` | UFW rules and listening port inspection |
+| `playbooks/05-container-deployment.yml` | Docker Compose deployment and HTTP health check |
+| `playbooks/06-container-inspector.yml` | Container status, resource usage, and log inspection |
+| `inventory/hosts.ini` | Ansible target host |
+| `ansible.cfg` | Ansible configuration |
+| `web/app.py` | Flask backend and Ansible execution handler |
+| `web/static/js/app.js` | Dashboard interaction and result display |
+| `deployments/demo-web/` | Demo application Docker and Compose files |
+| `tools/` | Project maintenance utilities |
 
-A simple analogy:
-- Dashboard = control panel
-- Flask = dispatcher connecting the panel to Ansible
-- Ansible = automation engine
-- YAML playbook = task instructions
-- Inventory = target list
-- Debian = machine being inspected
+The first four playbooks perform inspection and diagnosis. Container Automation deploys the demo application, while Container Inspector is read-only.
 
 ## 6. Technology stack
 
 - Debian GNU/Linux 13 (Trixie)
-- Python 3
-- Flask
+- Python 3 and Flask
 - Ansible Core
+- Ansible community.docker collection
+- Docker Engine and Docker Compose
 - YAML
-- HTML
-- CSS
-- JavaScript
-- systemd (to keep the Flask dashboard running as a background service)
+- HTML, CSS, and JavaScript
+- systemd
 
-GitHub's **Languages** panel is calculated from the actual source files committed to the repository. It is not manually configured in this README.
+GitHub's **Languages** panel is calculated automatically from committed source files.
 
 ## 7. Repository structure
 
@@ -107,93 +109,37 @@ linux-autopilot/
 │   ├── 01-network-inspector.yml
 │   ├── 02-connection-diagnoser.yml
 │   ├── 03-ssh-security-checker.yml
-│   └── 04-firewall-controller.yml
+│   ├── 04-firewall-controller.yml
+│   ├── 05-container-deployment.yml
+│   └── 06-container-inspector.yml
+├── deployments/
+│   └── demo-web/
+│       ├── Dockerfile
+│       ├── compose.yaml
+│       └── index.html
 ├── docs/
 │   ├── architecture.md
 │   ├── automation-workflow.md
+│   ├── conclusion.md
 │   ├── installation.md
-│   ├── testing.md
-│   └── security-and-scope.md
+│   ├── security-and-scope.md
+│   └── testing.md
 ├── screenshots/
 │   └── README.md
-├── reports/
+├── tools/
+│   ├── prepare_update.py
+│   └── update_dashboard.py
 └── web/
     ├── app.py
     ├── requirements.txt
-    ├── static/
-    │   ├── css/style.css
-    │   └── js/app.js
-    └── templates/index.html
-```
-
-`web/venv/`, backups, temporary files, logs, and local secrets should not be committed.
-
-## 8. Installation and configuration
-
-This guide describes the tested lab layout. Adjust the inventory and dashboard bind address if using a different environment.
-
-### Requirements
-
-- Debian 13 or a compatible Debian-based Linux system
-- Python 3 and `venv`
-- Ansible Core
-- Git
-
-### Install dependencies
-
-```bash
-apt update
-apt install -y python3 python3-venv python3-pip ansible git
-```
-
-### Create the Python environment
-
-```bash
-cd /root/linux-autopilot/web
-python3 -m venv venv
-./venv/bin/pip install -r requirements.txt
-```
-
-### Configure Ansible
-
-Check `ansible.cfg` and `inventory/hosts.ini`. In the current single-VM lab, Ansible runs locally against the same Debian VM using `ansible_connection=local`. This means a separate remote Linux server is not required for the demonstrated setup.
-
-### Run the dashboard manually for a first test
-
-```bash
-cd /root/linux-autopilot/web
-./venv/bin/python app.py
-```
-
-Open the dashboard using the address and port configured in `web/app.py`. In the demonstrated lab, it is:
-
-`http://192.168.10.50:3001`
-
-Stop the manual process with `Ctrl+C` only when testing this foreground mode.
-
-### Run as a background service
-
-The lab uses systemd so the Flask process can continue after the SSH terminal is closed:
-
-```bash
-systemctl status linux-autopilot --no-pager
-systemctl enable --now linux-autopilot
-```
-
-Useful service commands:
-
-```bash
-systemctl status linux-autopilot
-systemctl restart linux-autopilot
-systemctl stop linux-autopilot
-journalctl -u linux-autopilot -f
-```
-
-The Debian VM must remain powered on and reachable. Running Flask as a service does not make the dashboard available while the VM is shut down.
+    ├── templates/index.html
+    └── static/
+        ├── css/style.css
+        └── js/app.js
 
 ## 9. Testing and evidence
 
-The four playbooks were tested in the lab and completed without failed tasks. The Network Inspector test returned actual interface, IP, route, DNS, and DNS-resolution information.
+The inspection and diagnosis playbooks were tested in the lab. Container deployment and inspection were also tested. The Network Inspector returned actual interface, IP, route, DNS, and DNS-resolution information.
 
 Recorded Network Inspector recap:
 
@@ -208,37 +154,64 @@ See [docs/testing.md](docs/testing.md) for the test checklist.
 
 ## 10. Screenshots and demonstration
 
-Add genuine screenshots from your own running environment to `screenshots/`. Suggested evidence:
+Add genuine screenshots from the running environment to `screenshots/`.
 
-1. `01-dashboard.png` — full dashboard showing the four modules.
-2. `02-network-inspector.png` — Network Inspector output and successful recap.
-3. `03-connection-diagnoser.png` — connectivity test output.
-4. `04-ssh-security.png` — SSH inspection output.
-5. `05-firewall-inspector.png` — UFW inspection output.
-6. `06-systemd-service.png` — `systemctl status linux-autopilot`.
+Suggested portfolio evidence:
 
-Do not use fabricated terminal output or screenshots. A short demo video should show selecting a module, the real Ansible output, and the result displayed in the dashboard.
+1. `01-dashboard.png` — main dashboard with all six automation modules.
+2. `02-network-inspector.png` — network inspection results.
+3. `03-connection-diagnoser.png` — connectivity diagnosis results.
+4. `04-ssh-security.png` — SSH security audit results.
+5. `05-firewall-inspector.png` — firewall inspection results.
+6. `06-container-deployment.png` — successful Docker deployment and HTTP health check.
+7. `07-container-inspector.png` — container list, resource usage, and logs.
+8. `08-systemd-service.png` — systemd service status.
+
+All screenshots must come from genuine project execution.
 
 ## 11. Security and limitations
 
-- The current lab inventory targets the local Debian machine; it is not yet a multi-server deployment.
-- The current playbooks are intended for inspection and diagnosis.
-- Do not publish passwords, private SSH keys, tokens, or sensitive host information.
-- The Flask development server is suitable for this controlled lab demonstration, not a production internet-facing deployment.
-- Restrict dashboard access to trusted devices on the lab network.
-- Review playbooks before running them on another machine.
+- The current inventory targets one local Debian machine.
+- Network, SSH, and firewall modules perform inspection and diagnosis.
+- Container Automation changes Docker resources by deploying the demo application.
+- Container Inspector performs read-only inspection.
+- The dashboard currently has no authentication. Restrict access to trusted devices on the lab network.
+- Do not expose the Flask development server directly to the public internet.
+- Never commit passwords, private keys, tokens, or other secrets.
 
 ## 12. Project status
 
 Implemented:
-- Flask dashboard with four automation modules.
-- Flask-to-Ansible execution flow.
-- Four tested read-only Ansible playbooks.
-- Local Debian inventory and Ansible configuration.
-- systemd service configuration for background dashboard operation.
 
-Portfolio completion tasks:
+- Flask dashboard with six automation modules.
+- Flask-to-Ansible execution workflow.
+- Six Ansible playbooks.
+- Local Debian inventory and Ansible configuration.
+- Docker Compose application deployment.
+- HTTP health check after deployment.
+- Container inspection for container status, resource usage, and recent logs.
+- systemd service for background dashboard operation.
+
+Portfolio tasks:
+
 - Add genuine screenshots and a demonstration video.
-- Verify the final repository contains all required source files.
-- Review secrets and `.gitignore`.
-- Publish the repository and test the README on GitHub.
+- Review repository files and `.gitignore`.
+- Verify the final GitHub repository and README.
+
+## Contributors
+
+<a href="https://github.com/novianaputt-wq">
+  <img src="https://github.com/novianaputt-wq.png" width="80" alt="novianaputt-wq">
+</a>
+
+**[novianaputt-wq](https://github.com/novianaputt-wq)**
+
+## Languages
+
+- Python
+- JavaScript
+- HTML
+- CSS
+- YAML
+- Dockerfile
+- Markdown

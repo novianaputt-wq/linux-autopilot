@@ -1,0 +1,36 @@
+---
+- name: LINUX AUTOPILOT - Container Deployment
+  hosts: linux_servers
+  gather_facts: false
+
+  vars:
+    deployment_project: "{{ playbook_dir }}/../deployments/demo-web"
+
+  tasks:
+    - name: "1. Build and deploy application using Docker Compose"
+      community.docker.docker_compose_v2:
+        project_src: "{{ deployment_project }}"
+        state: present
+        build: always
+      register: deployment_result
+
+    - name: "2. Verify deployed application"
+      ansible.builtin.uri:
+        url: http://192.168.10.50:8081
+        method: GET
+        status_code: 200
+        return_content: false
+      register: application_health
+      retries: 5
+      delay: 2
+      until: application_health.status == 200
+
+    - name: "3. Display deployment report"
+      ansible.builtin.debug:
+        msg:
+          - "=== CONTAINER DEPLOYMENT ==="
+          - "Project: demo-web"
+          - "Container: autopilot-demo"
+          - "Deployment: SUCCESS"
+          - "HTTP Health Check: {{ application_health.status }}"
+          - "Application URL: http://192.168.10.50:8081"

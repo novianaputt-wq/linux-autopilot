@@ -7,7 +7,7 @@ LINUX AUTOPILOT currently performs Linux network and security inspection. It is 
 ## Important limitations
 
 - One Debian VM is used as both control node and local target.
-- The playbooks are read-only inspection tasks.
+- The first four playbooks are read-only; Container Automation deploys Docker resources, while Container Inspector is read-only.
 - The firewall module inspects UFW; it does not change firewall rules.
 - The SSH module inspects SSH configuration; it does not harden SSH automatically.
 - The dashboard depends on the Debian VM being powered on and reachable.

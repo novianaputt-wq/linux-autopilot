@@ -169,7 +169,7 @@
                         <h2>Linux Automation Modules</h2>
                         <p class="section-description">Select a module to execute its Ansible playbook.</p>
                     </div>
-                    <span class="module-count">04 AVAILABLE</span>
+                    <span class="module-count">06 AVAILABLE</span>
                 </div>
 
                 <div class="automation-grid">
@@ -232,6 +232,38 @@
                         <div class="card-footer">
                             <span class="module-state" id="state-firewall">READY</span>
                             <button class="run-button" data-automation="firewall">
+                                Run Automation <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="automation-card" id="docker-card">
+                        <div class="card-top">
+                            <div class="module-icon blue"><i data-lucide="container"></i></div>
+                            <span class="module-number">MODULE 05</span>
+                        </div>
+                        <h3>Container Automation</h3>
+                        <p>Build and deploy containerized applications using Ansible and Docker Compose with automated HTTP health checks.</p>
+                        <div class="module-tags"><span>Docker</span><span>Compose</span><span>Deployment</span></div>
+                        <div class="card-footer">
+                            <span class="module-state" id="state-docker">READY</span>
+                            <button class="run-button" data-automation="docker">
+                                Run Automation <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="automation-card" id="inspector-card">
+                        <div class="card-top">
+                            <div class="module-icon purple"><i data-lucide="container"></i></div>
+                            <span class="module-number">MODULE 06</span>
+                        </div>
+                        <h3>Container Inspector</h3>
+                        <p>Inspect Docker containers, resource usage, running status, and recent application logs.</p>
+                        <div class="module-tags"><span>Container Status</span><span>CPU & RAM</span><span>Logs</span></div>
+                        <div class="card-footer">
+                            <span class="module-state" id="state-inspector">READY</span>
+                            <button class="run-button" data-automation="inspector">
                                 Run Automation <i data-lucide="arrow-up-right"></i>
                             </button>
                         </div>

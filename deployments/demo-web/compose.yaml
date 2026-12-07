@@ -1,0 +1,9 @@
+services:
+  autopilot-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: autopilot-demo
+    ports:
+      - "192.168.10.50:8081:8080"
+    restart: unless-stopped

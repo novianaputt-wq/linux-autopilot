@@ -1,0 +1,45 @@
+---
+- name: LINUX AUTOPILOT - Container Inspector
+  hosts: linux_servers
+  gather_facts: false
+
+  tasks:
+    - name: "1. Inspect all Docker containers"
+      ansible.builtin.command:
+        argv:
+          - docker
+          - ps
+          - -a
+      register: container_list
+      changed_when: false
+
+    - name: "2. Inspect Docker resource usage"
+      ansible.builtin.command:
+        argv:
+          - docker
+          - stats
+          - --no-stream
+      register: container_stats
+      changed_when: false
+
+    - name: "3. Retrieve recent application logs"
+      ansible.builtin.command:
+        argv:
+          - docker
+          - logs
+          - --tail
+          - "10"
+          - autopilot-demo
+      register: container_logs
+      changed_when: false
+
+    - name: "4. Display container inspection report"
+      ansible.builtin.debug:
+        msg:
+          - "=== CONTAINER INSPECTOR ==="
+          - "Container list:"
+          - "{{ container_list.stdout }}"
+          - "Resource usage:"
+          - "{{ container_stats.stdout }}"
+          - "Recent logs:"
+          - "{{ container_logs.stdout | default('No application logs available') }}"

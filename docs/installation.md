@@ -14,7 +14,7 @@ apt install -y python3 python3-venv python3-pip ansible git
 Clone the GitHub repository after it has been published:
 
 ```bash
-git clone https://github.com/USERNAME/linux-autopilot.git
+git clone https://github.com/novianaputt-wq/linux-autopilot.git
 cd linux-autopilot
 ```
 

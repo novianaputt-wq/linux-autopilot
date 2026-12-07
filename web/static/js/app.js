@@ -32,7 +32,9 @@ const moduleNames = {
     network: "Network Inspector",
     connection: "Connection Diagnoser",
     ssh: "SSH Security Checker",
-    firewall: "Firewall Controller"
+    firewall: "Firewall Controller",
+    docker: "Container Automation",
+    inspector: "Container Inspector"
 };
 
 function setTerminal(text) {

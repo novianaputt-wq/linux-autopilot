@@ -30,6 +30,14 @@ AUTOMATIONS = {
     "firewall": {
         "name": "Firewall Controller",
         "file": "04-firewall-controller.yml"
+    },
+    "docker": {
+        "name": "Container Automation",
+        "file": "05-container-deployment.yml"
+    },
+    "inspector": {
+        "name": "Container Inspector",
+        "file": "06-container-inspector.yml"
     }
 }
 

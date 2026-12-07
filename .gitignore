@@ -35,3 +35,5 @@ reports/*
 # Editors
 .vscode/
 .idea/
+
+*.bak
