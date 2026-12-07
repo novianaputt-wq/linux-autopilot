@@ -1,0 +1,57 @@
+
+---
+- name: LINUX AUTOPILOT - Firewall Controller
+  hosts: linux_servers
+  gather_facts: false
+
+  tasks:
+    - name: "1. Check UFW service status"
+      ansible.builtin.command:
+        argv:
+          - systemctl
+          - is-active
+          - ufw
+      register: ufw_service
+      changed_when: false
+      failed_when: false
+
+    - name: "2. Inspect firewall configuration"
+      ansible.builtin.command:
+        argv:
+          - ufw
+          - status
+          - verbose
+      register: ufw_status
+      changed_when: false
+      failed_when: false
+
+    - name: "3. Inspect numbered firewall rules"
+      ansible.builtin.command:
+        argv:
+          - ufw
+          - status
+          - numbered
+      register: ufw_rules
+      changed_when: false
+      failed_when: false
+
+    - name: "4. Inspect listening network ports"
+      ansible.builtin.command:
+        argv:
+          - ss
+          - -tulpen
+      register: listening_ports
+      changed_when: false
+      failed_when: false
+
+    - name: Display firewall security report
+      ansible.builtin.debug:
+        msg:
+          - "=== UFW SERVICE ==="
+          - "Status: {{ ufw_service.stdout | default('Unknown') }}"
+          - "=== FIREWALL CONFIGURATION ==="
+          - "{{ ufw_status.stdout | default('Unable to inspect firewall') }}"
+          - "=== FIREWALL RULES ==="
+          - "{{ ufw_rules.stdout | default('Unable to inspect rules') }}"
+          - "=== LISTENING PORTS ==="
+          - "{{ listening_ports.stdout | default('Unable to inspect ports') }}"

@@ -1,0 +1,8 @@
+# Keep source files detectable by GitHub Linguist
+*.py text
+*.html text
+*.css text
+*.js text
+*.yml text
+*.yaml text
+*.md text

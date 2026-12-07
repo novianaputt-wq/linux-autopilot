@@ -1,0 +1,40 @@
+
+---
+- name: LINUX AUTOPILOT - Network Inspector
+  hosts: linux_servers
+  gather_facts: false
+
+  tasks:
+    - name: 1. Inspect network interfaces and IP addresses
+      ansible.builtin.command: ip -br addr
+      register: network_interfaces
+      changed_when: false
+
+    - name: 2. Inspect routing and default gateway
+      ansible.builtin.command: ip route
+      register: network_routes
+      changed_when: false
+
+    - name: 3. Inspect DNS configuration
+      ansible.builtin.command: cat /etc/resolv.conf
+      register: dns_configuration
+      changed_when: false
+      failed_when: false
+
+    - name: 4. Test DNS name resolution
+      ansible.builtin.command: getent hosts debian.org
+      register: dns_resolution
+      changed_when: false
+      failed_when: false
+
+    - name: Display network inspection results
+      ansible.builtin.debug:
+        msg:
+          - "=== NETWORK INTERFACES ==="
+          - "{{ network_interfaces.stdout }}"
+          - "=== ROUTING TABLE ==="
+          - "{{ network_routes.stdout }}"
+          - "=== DNS CONFIGURATION ==="
+          - "{{ dns_configuration.stdout }}"
+          - "=== DNS RESOLUTION: debian.org ==="
+          - "{{ dns_resolution.stdout | default('DNS resolution returned no result') }}"

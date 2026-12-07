@@ -1,0 +1,66 @@
+
+---
+- name: LINUX AUTOPILOT - SSH Security Checker
+  hosts: linux_servers
+  gather_facts: false
+
+  tasks:
+    - name: "1. Check SSH service status"
+      ansible.builtin.command:
+        argv:
+          - systemctl
+          - is-active
+          - ssh
+      register: ssh_status
+      changed_when: false
+      failed_when: false
+
+    - name: "2. Check SSH startup configuration"
+      ansible.builtin.command:
+        argv:
+          - systemctl
+          - is-enabled
+          - ssh
+      register: ssh_enabled
+      changed_when: false
+      failed_when: false
+
+    - name: "3. Validate SSH configuration"
+      ansible.builtin.command:
+        argv:
+          - sshd
+          - -t
+      register: ssh_validation
+      changed_when: false
+      failed_when: false
+
+    - name: "4. Inspect effective SSH security settings"
+      ansible.builtin.command:
+        argv:
+          - sshd
+          - -T
+      register: ssh_settings
+      changed_when: false
+      failed_when: false
+
+    - name: "5. Inspect SSH listening port"
+      ansible.builtin.command:
+        argv:
+          - ss
+          - -tlnp
+      register: ssh_ports
+      changed_when: false
+      failed_when: false
+
+    - name: Display SSH security report
+      ansible.builtin.debug:
+        msg:
+          - "=== SSH SERVICE ==="
+          - "Status: {{ ssh_status.stdout | default('Unknown') }}"
+          - "Startup: {{ ssh_enabled.stdout | default('Unknown') }}"
+          - "=== SSH CONFIGURATION VALIDATION ==="
+          - "Status: {{ 'PASS' if ssh_validation.rc == 0 else 'FAIL' }}"
+          - "=== SSH SECURITY SETTINGS ==="
+          - "{{ ssh_settings.stdout | default('Unable to inspect SSH settings') }}"
+          - "=== SSH LISTENING PORTS ==="
+          - "{{ ssh_ports.stdout | default('Unable to inspect ports') }}"

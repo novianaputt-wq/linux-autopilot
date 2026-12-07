@@ -1,0 +1,54 @@
+
+---
+- name: LINUX AUTOPILOT - Connection Diagnoser
+  hosts: linux_servers
+  gather_facts: false
+
+  tasks:
+    - name: "1. Test gateway connectivity"
+      ansible.builtin.command:
+        argv:
+          - ping
+          - -c
+          - "2"
+          - -W
+          - "2"
+          - 10.0.2.2
+      register: gateway_test
+      changed_when: false
+      failed_when: false
+
+    - name: "2. Test DNS resolution"
+      ansible.builtin.command:
+        argv:
+          - getent
+          - ahostsv4
+          - debian.org
+      register: dns_test
+      changed_when: false
+      failed_when: false
+
+    - name: "3. Test external HTTPS connectivity"
+      ansible.builtin.command:
+        argv:
+          - curl
+          - -I
+          - --max-time
+          - "8"
+          - https://debian.org
+      register: https_test
+      changed_when: false
+      failed_when: false
+
+    - name: Display connection diagnosis
+      ansible.builtin.debug:
+        msg:
+          - "=== GATEWAY TEST ==="
+          - "Status: {{ 'PASS' if gateway_test.rc == 0 else 'FAIL' }}"
+          - "{{ gateway_test.stdout | default(gateway_test.stderr, true) }}"
+          - "=== DNS TEST ==="
+          - "Status: {{ 'PASS' if dns_test.rc == 0 else 'FAIL' }}"
+          - "{{ dns_test.stdout | default(dns_test.stderr, true) }}"
+          - "=== HTTPS TEST ==="
+          - "Status: {{ 'PASS' if https_test.rc == 0 else 'FAIL' }}"
+          - "{{ https_test.stdout | default(https_test.stderr, true) }}"

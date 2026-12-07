@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+web/venv/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+.ssh/
+
+# Runtime and temporary files
+*.log
+*.pid
+*.retry
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Local backups and generated reports
+backups/
+reports/*
+!reports/.gitkeep
+
+# Editors
+.vscode/
+.idea/

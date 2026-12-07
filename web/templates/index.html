@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
+    <title>Linux Autopilot | Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="#overview" class="brand">
+            <span class="brand-mark"><i data-lucide="server-cog"></i></span>
+            <span class="brand-copy">
+                <strong>LINUX <span class="brand-accent">AUTOPILOT</span></strong>
+                <small>Linux Network Automation &amp; Security</small>
+            </span>
+        </a>
+
+        <div class="nav-label">NAVIGATION</div>
+        <nav class="side-nav" aria-label="Dashboard navigation">
+            <a href="#overview" class="nav-link active" title="Dashboard">
+                <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+            </a>
+            <a href="#network-card" class="nav-link" title="Network Inspector">
+                <i data-lucide="network"></i><span>Network Inspector</span>
+            </a>
+            <a href="#connection-card" class="nav-link" title="Connection Diagnoser">
+                <i data-lucide="activity"></i><span>Connection Diagnoser</span>
+            </a>
+            <a href="#ssh-card" class="nav-link" title="SSH Security">
+                <i data-lucide="shield-check"></i><span>SSH Security</span>
+            </a>
+            <a href="#firewall-card" class="nav-link" title="Firewall Controller">
+                <i data-lucide="shield"></i><span>Firewall Controller</span>
+            </a>
+            <a href="#activity" class="nav-link" title="Activity Logs">
+                <i data-lucide="history"></i><span>Activity Logs</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-card">
+                <span class="pulse-dot"></span>
+                <div class="connection-copy"><strong>HOST ENVIRONMENT</strong><small id="sidebarSystemInfo">Detecting system...</small></div>
+            </div>
+            <div class="sidebar-version">LINUX AUTOPILOT <span>v1.0</span></div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+        <header class="topbar">
+            <button class="mobile-menu" id="menuToggle" aria-label="Toggle sidebar" aria-expanded="false">
+                <i data-lucide="panel-left"></i>
+            </button>
+            <div class="topbar-context">
+                <div class="breadcrumb">LINUX AUTOPILOT <span>/</span> <strong>Command Center</strong></div>
+                <div class="server-identity"><i data-lucide="server"></i><span id="serverIdentity">Detecting system...</span></div>
+            </div>
+            <div class="topbar-right">
+                <div class="system-indicator" id="backendIndicator">
+                    <span class="pulse-dot"></span>
+                    <span id="connectionText">Checking connection</span>
+                </div>
+                <div class="top-date" id="currentDate">--</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+            <section class="welcome-section">
+                <div>
+                    <div class="eyebrow"><span></span> LINUX NETWORK OPERATIONS</div>
+                    <h1>Automation <span>Control Center</span></h1>
+                    <p>Monitor, diagnose, and audit your Linux infrastructure from one workspace.</p>
+                </div>
+                <div class="welcome-art">
+                    <div class="art-ring ring-one"></div>
+                    <div class="art-ring ring-two"></div>
+                    <i data-lucide="server-cog"></i>
+                    <span class="art-status"></span>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="section-heading">
+                    <div>
+                        <div class="section-kicker">ENVIRONMENT</div>
+                        <h2>System Overview</h2>
+                    </div>
+                    <span class="live-label"><span class="pulse-dot"></span> DASHBOARD STATUS</span>
+                </div>
+
+                <div class="overview-grid">
+                    <article class="overview-card">
+                        <div class="overview-icon green"><i data-lucide="server"></i></div>
+                        <div class="overview-meta">HOSTNAME</div>
+                        <h3 id="systemHostname">--</h3>
+                        <p>Reported by system metrics API</p>
+                    </article>
+                    <article class="overview-card">
+                        <div class="overview-icon blue"><i data-lucide="hard-drive"></i></div>
+                        <div class="overview-meta">OPERATING SYSTEM</div>
+                        <h3 id="systemOS">--</h3>
+                        <p>Reported by /etc/os-release</p>
+                    </article>
+                    <article class="overview-card">
+                        <div class="overview-icon purple"><i data-lucide="cpu"></i></div>
+                        <div class="overview-meta">CPU USAGE</div>
+                        <h3 id="cpuUsage">--</h3>
+                        <p>Live system utilization</p>
+                    </article>
+                    <article class="overview-card">
+                        <div class="overview-icon amber"><i data-lucide="memory-stick"></i></div>
+                        <div class="overview-meta">RAM USAGE</div>
+                        <h3 id="ramUsage">--</h3>
+                        <p id="ramDescription">Live system utilization</p>
+                    </article>
+                    <article class="overview-card">
+                        <div class="overview-icon blue"><i data-lucide="workflow"></i></div>
+                        <div class="overview-meta">AUTOMATION MODULES</div>
+                        <h3 id="automationCount">--</h3>
+                        <p>Registered Ansible playbooks</p>
+                    </article>
+                    <article class="overview-card">
+                        <div class="overview-icon green"><i data-lucide="radio-tower"></i></div>
+                        <div class="overview-meta">FLASK BACKEND</div>
+                        <h3 id="backendStatus">Checking...</h3>
+                        <p id="apiDescription">Checking Flask service</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-block" id="monitoring">
+                <div class="section-heading">
+                    <div>
+                        <div class="section-kicker">LIVE TELEMETRY</div>
+                        <h2>System Monitoring</h2>
+                    </div>
+                    <span class="live-label"><span class="pulse-dot"></span> ACTUAL HOST METRICS</span>
+                </div>
+                <div class="chart-grid">
+                    <article class="chart-panel">
+                        <div class="chart-heading">
+                            <div><h3>CPU &amp; Memory</h3><p>Live utilization · last 2 minutes</p></div>
+                            <span class="chart-legend"><i class="legend-cpu"></i> CPU <i class="legend-ram"></i> RAM</span>
+                        </div>
+                        <div class="chart-wrap"><canvas id="systemChart" aria-label="Live CPU and memory usage chart" role="img"></canvas></div>
+                    </article>
+                    <article class="chart-panel">
+                        <div class="chart-heading">
+                            <div><h3>Automation Executions</h3><p>Recorded runs from this server session</p></div>
+                            <span class="history-count" id="chartHistoryCount">0</span>
+                        </div>
+                        <div class="chart-wrap"><canvas id="automationChart" aria-label="Actual automation execution history chart" role="img"></canvas></div>
+                        <div class="chart-empty" id="chartEmpty">Execution history will appear after a module runs.</div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-block" id="automations">
+                <div class="section-heading">
+                    <div>
+                        <div class="section-kicker">AUTOMATION CENTER</div>
+                        <h2>Linux Automation Modules</h2>
+                        <p class="section-description">Select a module to execute its Ansible playbook.</p>
+                    </div>
+                    <span class="module-count">04 AVAILABLE</span>
+                </div>
+
+                <div class="automation-grid">
+                    <article class="automation-card" id="network-card">
+                        <div class="card-top">
+                            <div class="module-icon green"><i data-lucide="network"></i></div>
+                            <span class="module-number">MODULE 01</span>
+                        </div>
+                        <h3>Network Inspector</h3>
+                        <p>Inspect network interfaces, IP addresses, routing tables, DNS configuration, and name resolution.</p>
+                        <div class="module-tags"><span>IP Address</span><span>DNS</span><span>Routing</span></div>
+                        <div class="card-footer">
+                            <span class="module-state" id="state-network">READY</span>
+                            <button class="run-button" data-automation="network">
+                                Run Automation <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="automation-card" id="connection-card">
+                        <div class="card-top">
+                            <div class="module-icon blue"><i data-lucide="activity"></i></div>
+                            <span class="module-number">MODULE 02</span>
+                        </div>
+                        <h3>Connection Diagnoser</h3>
+                        <p>Test gateway connectivity, DNS resolution, and external HTTPS connectivity.</p>
+                        <div class="module-tags"><span>Gateway</span><span>Ping</span><span>HTTPS</span></div>
+                        <div class="card-footer">
+                            <span class="module-state" id="state-connection">READY</span>
+                            <button class="run-button" data-automation="connection">
+                                Run Automation <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="automation-card" id="ssh-card">
+                        <div class="card-top">
+                            <div class="module-icon purple"><i data-lucide="shield-check"></i></div>
+                            <span class="module-number">MODULE 03</span>
+                        </div>
+                        <h3>SSH Security Checker</h3>
+                        <p>Audit SSH service status, authentication settings, configuration, and listening ports.</p>
+                        <div class="module-tags"><span>SSH</span><span>Authentication</span><span>Audit</span></div>
+                        <div class="card-footer">
+                            <span class="module-state" id="state-ssh">READY</span>
+                            <button class="run-button" data-automation="ssh">
+                                Run Automation <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="automation-card" id="firewall-card">
+                        <div class="card-top">
+                            <div class="module-icon amber"><i data-lucide="shield"></i></div>
+                            <span class="module-number">MODULE 04</span>
+                        </div>
+                        <h3>Firewall Controller</h3>
+                        <p>Inspect UFW status, firewall rules, and active listening network services.</p>
+                        <div class="module-tags"><span>UFW</span><span>Firewall</span><span>Ports</span></div>
+                        <div class="card-footer">
+                            <span class="module-state" id="state-firewall">READY</span>
+                            <button class="run-button" data-automation="firewall">
+                                Run Automation <i data-lucide="arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="lower-grid">
+                <section class="terminal-panel" id="terminal-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <div class="section-kicker">EXECUTION CONSOLE</div>
+                            <h2>Terminal Output</h2>
+                        </div>
+                        <span class="terminal-indicator"><span class="pulse-dot"></span> LIVE CONSOLE</span>
+                    </div>
+                    <div class="terminal-window">
+                        <div class="terminal-bar">
+                            <div class="window-dots"><span></span><span></span><span></span></div>
+                            <span id="terminalHost">System: -- · ~/linux-autopilot</span>
+                            <button id="clearTerminal" title="Clear terminal"><i data-lucide="trash-2"></i></button>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-welcome">
+                                <span class="terminal-symbol">▸</span> LINUX AUTOPILOT TERMINAL
+                                <span class="terminal-version">v1.0</span>
+                            </div>
+                            <div class="terminal-subtitle">Ansible-powered Linux automation console</div>
+                            <pre id="terminalOutput">System ready.
+Select an automation module to begin.</pre>
+                            <div class="terminal-cursor"><span id="terminalHostPrompt">--</span> <b>❯</b> <i></i></div>
+                        </div>
+                    </div>
+                    <div class="terminal-footer">
+                        <span id="terminalStatus">SYSTEM READY</span>
+                        <span id="executionTime">NO EXECUTION YET</span>
+                    </div>
+                </section>
+
+                <section class="activity-panel" id="activity">
+                    <div class="panel-heading">
+                        <div>
+                            <div class="section-kicker">RECENT OPERATIONS</div>
+                            <h2>Activity History</h2>
+                        </div>
+                        <span class="history-count" id="historyCount">0</span>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-history">
+                            <i data-lucide="clock-3"></i>
+                            <strong>No activity yet</strong>
+                            <span>Automation executions will appear here.</span>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <footer class="page-footer">
+                <span><strong>LINUX AUTOPILOT</strong> v1.0 · Powered by Flask & Ansible</span>
+                <span>Linux Network Automation &amp; Security Dashboard</span>
+            </footer>
+        </section>
+    </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
