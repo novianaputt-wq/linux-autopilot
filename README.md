@@ -152,20 +152,32 @@ This is evidence of a successful read-only inspection run. Capture fresh screens
 
 See [docs/testing.md](docs/testing.md) for the test checklist.
 
+
 ## 10. Screenshots and demonstration
 
-Add genuine screenshots from the running environment to `screenshots/`.
+### 01. Main Dashboard
+![Main Dashboard](screenshots/01-dashboard.png)
 
-Suggested portfolio evidence:
+### 02. Network Inspector
+![Network Inspector](screenshots/02-network-inspector-detail.png)
 
-1. `01-dashboard.png` — main dashboard with all six automation modules.
-2. `02-network-inspector.png` — network inspection results.
-3. `03-connection-diagnoser.png` — connectivity diagnosis results.
-4. `04-ssh-security.png` — SSH security audit results.
-5. `05-firewall-inspector.png` — firewall inspection results.
-6. `06-container-deployment.png` — successful Docker deployment and HTTP health check.
-7. `07-container-inspector.png` — container list, resource usage, and logs.
-8. `08-systemd-service.png` — systemd service status.
+### 03. Connection Diagnoser
+![Connection Diagnoser](screenshots/03-connection-diagnoser.png)
+
+### 04. SSH Security Checker
+![SSH Security Checker](screenshots/04-ssh-security.png)
+
+### 05. Firewall Controller
+![Firewall Controller](screenshots/05-firewall-inspector.png)
+
+### 06. Container Deployment
+![Container Deployment](screenshots/06-container-deployment.png)
+
+### 07. Container Inspector
+![Container Inspector](screenshots/07-container-inspector.png)
+
+### 08. Systemd Service
+![Systemd Service](screenshots/08-systemd-service.png)
 
 All screenshots must come from genuine project execution.
 
